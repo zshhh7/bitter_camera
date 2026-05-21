@@ -341,12 +341,11 @@ class _CameraScreenState extends State<CameraScreen> {
           // Effect style selector
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            color: Colors.black87,
             child: Column(
               children: [
                 const Text(
                   '选择苦瓜脸样式',
-                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                  style: TextStyle(color: Colors.black, fontSize: 12),
                 ),
                 const SizedBox(height: 6),
                 Row(
@@ -365,7 +364,7 @@ class _CameraScreenState extends State<CameraScreen> {
                 // Intensity slider
                 Row(
                   children: [
-                    const Text('强度', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    const Text('强度', style: TextStyle(color: Colors.black, fontSize: 12)),
                     Expanded(
                       child: Slider(
                         value: _intensity,
@@ -373,12 +372,14 @@ class _CameraScreenState extends State<CameraScreen> {
                         max: 2.5,
                         divisions: 25,
                         label: _intensity.toStringAsFixed(1),
+                        activeColor: const Color(0xFF8DAB7F), // 牛油果绿
+                        inactiveColor: const Color(0xFFF5F5DC), // 米黄
                         onChanged: _setIntensity,
                       ),
                     ),
                     Text(
                       _intensity.toStringAsFixed(1),
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      style: const TextStyle(color: Colors.black, fontSize: 12),
                     ),
                   ],
                 ),
@@ -389,12 +390,11 @@ class _CameraScreenState extends State<CameraScreen> {
           // Bottom control area
           Container(
             padding: const EdgeInsets.all(20),
-            color: Colors.black,
             child: Column(
               children: [
                 Text(
                   _isRecording ? '视频录制模式' : '拍照模式',
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  style: const TextStyle(color: Colors.black, fontSize: 14),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -403,7 +403,7 @@ class _CameraScreenState extends State<CameraScreen> {
                     // Gallery button
                     IconButton(
                       onPressed: () => Navigator.pushNamed(context, '/import'),
-                      icon: const Icon(Icons.photo_library, size: 40, color: Colors.white),
+                      icon: const Icon(Icons.photo_library, size: 40, color: Colors.black),
                     ),
 
                     // Capture / stop button
@@ -417,7 +417,7 @@ class _CameraScreenState extends State<CameraScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: _isRecording ? Colors.red : Colors.white,
+                            color: _isRecording ? Colors.red : Colors.black,
                             width: 3,
                           ),
                         ),
@@ -425,7 +425,7 @@ class _CameraScreenState extends State<CameraScreen> {
                           margin: const EdgeInsets.all(5),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: _isRecording ? Colors.red : Colors.white,
+                            color: _isRecording ? Colors.red : const Color(0xFFF5F5DC),
                           ),
                         ),
                       ),
@@ -438,7 +438,7 @@ class _CameraScreenState extends State<CameraScreen> {
                         Icons.switch_camera,
                         size: 40,
                         color: (_cameraSupported && !_isRecording)
-                            ? Colors.white
+                            ? Colors.black
                             : Colors.grey,
                       ),
                     ),
@@ -448,8 +448,8 @@ class _CameraScreenState extends State<CameraScreen> {
                 ElevatedButton(
                   onPressed: _cameraSupported ? _toggleRecording : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _isRecording ? Colors.red : Colors.blue,
-                    foregroundColor: Colors.white,
+                    backgroundColor: _isRecording ? Colors.red : const Color(0xFFF5F5DC),
+                    foregroundColor: _isRecording ? Colors.white : Colors.black,
                     minimumSize: const Size(200, 50),
                   ),
                   child: Row(
@@ -476,17 +476,17 @@ class _CameraScreenState extends State<CameraScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.blue : Colors.grey[800],
+          color: isSelected ? const Color(0xFF8DAB7F) : const Color(0xFFF5F5DC), // 选中牛油果绿，未选中米黄
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? Colors.blueAccent : Colors.grey[600]!,
+            color: isSelected ? const Color(0xFF8DAB7F) : Colors.black26,
             width: isSelected ? 2 : 1,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? Colors.white : Colors.grey[400],
+            color: Colors.black,
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),

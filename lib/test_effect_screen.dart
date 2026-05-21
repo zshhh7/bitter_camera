@@ -140,7 +140,7 @@ class _TestEffectScreenState extends State<TestEffectScreen> {
           // Image selector
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: Colors.grey[100],
+            color: const Color(0xFFF5F5DC), // 米黄
             child: Row(
               children: [
                 const Text('测试图片: '),
